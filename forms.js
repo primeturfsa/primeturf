@@ -14,6 +14,7 @@
       body: JSON.stringify(body)
     }).then(function (r) { return r.json(); }).then(function (j) {
       window.ptLastError = (j && j.success) ? '' : ((j && j.message) || 'unknown response');
+      if (j && j.success && window.ptTrack) window.ptTrack('generate_lead', { form_source: location.pathname });
       return !!(j && j.success);
     }).catch(function (e) { window.ptLastError = 'network error: ' + (e && e.message); return false; });
   };
